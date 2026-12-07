@@ -9,15 +9,12 @@ router = APIRouter(prefix="/api/health", tags=["Health"])
 
 
 def _check_quantum_available() -> bool:
-    try:
-        import qiskit  # noqa: F401
-        import qiskit_aer  # noqa: F401
-        import qiskit_algorithms  # noqa: F401
-        import pennylane  # noqa: F401
+    import importlib.util
 
-        return True
-    except Exception:
-        return False
+    return all(
+        importlib.util.find_spec(pkg) is not None
+        for pkg in ("qiskit", "qiskit_aer", "qiskit_algorithms", "pennylane")
+    )
 
 
 @router.get("")
