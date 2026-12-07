@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #070b14;
+  --bg-surface: #0f172a;
+  --border-subtle: #1e293b;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: #e2e8f0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Leaflet dark map container overrides */
+.leaflet-container {
+  background: #0b1220 !important;
+  font-family: inherit;
+}
