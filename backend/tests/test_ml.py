@@ -34,7 +34,7 @@ def test_model_forward_passes():
 
 
 def test_train_save_and_predict(tmp_path):
-    summary = train_and_save_all(num_episodes=45, epochs=3, seed=42, models_dir=tmp_path)
+    summary = train_and_save_all(num_episodes=60, epochs=6, seed=42, models_dir=tmp_path)
     assert summary["classical_gru"]["accuracy"] >= 0.7
     assert summary["hybrid_quantum_gru"]["accuracy"] >= 0.6
 

@@ -5,15 +5,13 @@ import time
 from typing import Any
 
 from qiskit.primitives import StatevectorSampler
-from qiskit_aer import AerSimulator
-from qiskit_aer.primitives import SamplerV2 as AerSamplerV2
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from qiskit_algorithms import QAOA
 from qiskit_algorithms.optimizers import COBYLA, SPSA
 from qiskit_algorithms.utils import algorithm_globals
 
 from aeroq.quantum.circuit_builder import inspect_qaoa_circuit
 from aeroq.quantum.decoder import decode_decision_bitstring
-from aeroq.quantum.noise_models import build_aer_noise_model
 from aeroq.quantum.qubo_builder import CandidatePair, MissionQuboProblem
 from aeroq.quantum.result_validator import ValidationReport, validate_assignment
 
@@ -85,7 +83,12 @@ def run_qaoa_optimization(
 
     algorithm_globals.random_seed = seed
 
+    transpiler = None
     if noise_enabled or use_aer:
+        from qiskit_aer import AerSimulator
+        from qiskit_aer.primitives import SamplerV2 as AerSamplerV2
+        from aeroq.quantum.noise_models import build_aer_noise_model
+
         if noise_enabled:
             noise_model = build_aer_noise_model()
             backend = AerSimulator(noise_model=noise_model, seed_simulator=seed)
@@ -94,6 +97,7 @@ def run_qaoa_optimization(
             backend = AerSimulator(seed_simulator=seed)
             backend_name = "qiskit_aer_simulator"
         sampler = AerSamplerV2.from_backend(backend, default_shots=shots)
+        transpiler = generate_preset_pass_manager(optimization_level=1, backend=backend)
     else:
         sampler = StatevectorSampler(seed=seed, default_shots=shots)
         backend_name = "qiskit_statevector_sampler"
@@ -113,6 +117,7 @@ def run_qaoa_optimization(
         optimizer=optimizer,
         reps=reps,
         callback=_callback,
+        transpiler=transpiler,
     )
 
     raw_result = qaoa.compute_minimum_eigenvalue(problem.ising_operator)
