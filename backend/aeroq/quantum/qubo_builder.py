@@ -172,42 +172,28 @@ def build_mission_qubo(
     for p in pairs:
         qp.binary_var(name=p.var_name)
 
-    linear_obj = {p.var_name: p.cost for p in pairs}
-    qp.minimize(linear=linear_obj)
-
     max_abs_cost = max((abs(p.cost) for p in pairs), default=1.0)
     penalty = round(max(2.0, max_abs_cost * 2.5), 3)
 
-    # Constraint 1: Each target assigned to at most 1 drone (and incentivize coverage via linear/quadratic)
+    # Coverage incentive in linear objective so feasible assignments are preferred over 0..0
+    linear_obj = {p.var_name: p.cost - penalty * 0.45 for p in pairs}
+
+    # Encode <= 1 constraints as direct pairwise quadratic penalties (zero slack qubits!)
+    # For binary variables, sum(x_i) <= 1 is equivalent to x_i * x_j == 0 for all i < j.
     target_groups: dict[str, list[CandidatePair]] = {}
     drone_groups: dict[str, list[CandidatePair]] = {}
     for p in pairs:
         target_groups.setdefault(p.target_id, []).append(p)
         drone_groups.setdefault(p.drone_id, []).append(p)
 
-    for tid, group in target_groups.items():
-        if len(group) >= 1:
-            qp.linear_constraint(
-                linear={p.var_name: 1 for p in group},
-                sense="<=",
-                rhs=1,
-                name=f"target_unique_{tid}",
-            )
+    quadratic_obj: dict[tuple[str, str], float] = {}
+    for group in list(target_groups.values()) + list(drone_groups.values()):
+        for i in range(len(group)):
+            for j in range(i + 1, len(group)):
+                key = (group[i].var_name, group[j].var_name)
+                quadratic_obj[key] = quadratic_obj.get(key, 0.0) + penalty
 
-    # Constraint 2: Each drone takes at most 1 target in current dispatch wave
-    for did, group in drone_groups.items():
-        if len(group) > 1:
-            qp.linear_constraint(
-                linear={p.var_name: 1 for p in group},
-                sense="<=",
-                rhs=1,
-                name=f"drone_cap_{did}",
-            )
-
-    # Add coverage reward into linear objective so unassigned targets are penalized
-    # relative to feasible assignments without breaking QUBO penalty scaling.
-    for p in pairs:
-        qp.objective.linear[p.var_name] = p.cost - penalty * 0.45
+    qp.minimize(linear=linear_obj, quadratic=quadratic_obj)
 
     conv = QuadraticProgramToQubo(penalty=penalty)
     qubo = conv.convert(qp)

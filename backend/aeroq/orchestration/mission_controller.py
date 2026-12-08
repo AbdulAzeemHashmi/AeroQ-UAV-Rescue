@@ -62,7 +62,7 @@ class MissionController:
             base_station=engine.state.base_station,
             hazard_zones=hazard_zones or [],
             wind_speed_mps=engine.state.wind_speed_mps,
-            max_qubits=10,
+            max_qubits=8,
         )
 
         if problem.num_qubits == 0:
