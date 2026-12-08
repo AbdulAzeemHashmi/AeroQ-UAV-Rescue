@@ -62,7 +62,7 @@ class MissionController:
             base_station=engine.state.base_station,
             hazard_zones=hazard_zones or [],
             wind_speed_mps=engine.state.wind_speed_mps,
-            max_qubits=8,
+            max_qubits=6,
         )
 
         if problem.num_qubits == 0:
@@ -80,7 +80,7 @@ class MissionController:
                 problem,
                 reps=qaoa_layers,
                 shots=shots,
-                maxiter=45,
+                maxiter=25,
                 seed=seed,
             )
             assignments = q_res.assignments
