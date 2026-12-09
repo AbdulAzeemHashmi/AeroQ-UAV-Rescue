@@ -3,7 +3,17 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Atom, Play } from "lucide-react";
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { api } from "@/lib/api";
 
 export default function QuantumLabPage() {
@@ -207,6 +217,58 @@ export default function QuantumLabPage() {
                     ))}
                   </tbody>
                 </table>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5">
+              <h2 className="font-semibold text-white mb-4">Decoded QAOA Mission Assignments</h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs text-left">
+                  <thead className="text-slate-400 border-b border-slate-800">
+                    <tr>
+                      <th className="py-2">Drone</th>
+                      <th className="py-2">Target</th>
+                      <th className="py-2">Distance (m)</th>
+                      <th className="py-2">Energy (%)</th>
+                      <th className="py-2">Cost</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60">
+                    {(qaoa.assignments || []).map((a: any, idx: number) => (
+                      <tr key={idx}>
+                        <td className="py-2 font-medium text-white">{a.drone_name}</td>
+                        <td className="py-2 text-cyan-300">{a.target_name}</td>
+                        <td className="py-2 font-mono">{a.distance_m}</td>
+                        <td className="py-2 font-mono">{a.energy_pct}%</td>
+                        <td className="py-2 font-mono">{a.cost}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5">
+              <h2 className="font-semibold text-white mb-4">QAOA Optimizer Convergence Trace</h2>
+              <div className="h-52">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart
+                    data={(qaoa.convergence_trace || []).map((val: number, idx: number) => ({
+                      iter: idx + 1,
+                      energy: val,
+                    }))}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                    <XAxis dataKey="iter" stroke="#94a3b8" fontSize={11} />
+                    <YAxis stroke="#94a3b8" fontSize={11} />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: "#0f172a", borderColor: "#1e293b", color: "#fff" }}
+                    />
+                    <Line type="monotone" dataKey="energy" stroke="#22d3ee" dot={false} strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
               </div>
             </div>
           </div>

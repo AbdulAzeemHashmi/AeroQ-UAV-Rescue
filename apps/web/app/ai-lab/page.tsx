@@ -3,6 +3,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { BrainCircuit, RefreshCw } from "lucide-react";
+import {
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { api } from "@/lib/api";
 
 export default function AILabPage() {
@@ -84,6 +94,68 @@ export default function AILabPage() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Training Curves & Confusion Matrices */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5">
+              <h2 className="font-semibold text-white mb-4">Validation Loss Convergence</h2>
+              <div className="h-60">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart
+                    data={(c.history || []).map((row: any, idx: number) => ({
+                      epoch: row.epoch,
+                      Classical: row.val_loss,
+                      HybridQuantum: h.history?.[idx]?.val_loss,
+                    }))}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                    <XAxis dataKey="epoch" stroke="#94a3b8" fontSize={11} />
+                    <YAxis stroke="#94a3b8" fontSize={11} />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: "#0f172a", borderColor: "#1e293b", color: "#fff" }}
+                    />
+                    <Legend />
+                    <Line type="monotone" dataKey="Classical" stroke="#94a3b8" strokeWidth={2} />
+                    <Line type="monotone" dataKey="HybridQuantum" stroke="#06b6d4" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 space-y-4">
+              <h2 className="font-semibold text-white">Test Confusion Matrix (Hybrid QGRU)</h2>
+              <table className="w-full text-xs text-center border border-slate-800">
+                <thead className="bg-slate-900 text-slate-400">
+                  <tr>
+                    <th className="p-2 text-left">True \ Pred</th>
+                    <th className="p-2">Normal</th>
+                    <th className="p-2">Degraded</th>
+                    <th className="p-2">Critical</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800">
+                  {["Normal", "Degraded", "Critical"].map((label, rIdx) => (
+                    <tr key={label}>
+                      <td className="p-2 text-left font-medium text-slate-200">{label}</td>
+                      {(h.confusion_matrix?.[rIdx] || [0, 0, 0]).map((val: number, cIdx: number) => (
+                        <td
+                          key={cIdx}
+                          className={`p-2 font-mono ${
+                            rIdx === cIdx ? "text-emerald-400 font-bold" : "text-slate-400"
+                          }`}
+                        >
+                          {val}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="text-[11px] text-slate-500">
+                Evaluated on {h.test_samples} held-out synthetic telemetry sequences (strict episode split).
+              </p>
+            </div>
           </div>
 
           {/* Interactive Inference Tester */}

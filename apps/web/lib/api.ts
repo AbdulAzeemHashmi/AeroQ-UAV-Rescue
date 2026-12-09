@@ -40,6 +40,13 @@ export const api = {
     request<any>(`/api/simulations/${id}/pause`, { method: "POST" }),
   resumeSimulation: (id: string) =>
     request<any>(`/api/simulations/${id}/resume`, { method: "POST" }),
+  resetSimulation: (id: string) =>
+    request<any>(`/api/simulations/${id}/reset`, { method: "POST" }),
+  updateSimulationSpeed: (id: string, speedMultiplier: number) =>
+    request<any>(`/api/simulations/${id}/speed`, {
+      method: "POST",
+      body: JSON.stringify({ speed_multiplier: speedMultiplier }),
+    }),
   injectFault: (id: string, droneId: string, faultMode = "motor_degradation") =>
     request<any>(`/api/simulations/${id}/inject-fault`, {
       method: "POST",

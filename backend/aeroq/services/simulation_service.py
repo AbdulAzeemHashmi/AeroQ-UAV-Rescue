@@ -6,7 +6,7 @@ import uuid
 from sqlalchemy.orm import Session
 
 from aeroq.core.exceptions import ResourceNotFoundError
-from aeroq.database.models import AIPrediction, Mission, QuantumResult, Scenario, Simulation, SimulationEvent
+from aeroq.database.models import AIPrediction, Mission, QuantumResult, Scenario, Simulation, SimulationEvent, Telemetry
 from aeroq.database.repositories import ScenarioRepository
 from aeroq.ml.predict import HealthPredictor
 from aeroq.orchestration.mission_controller import MissionController
@@ -194,8 +194,78 @@ class SimulationManager:
                     event_data=replan_info,
                 )
             )
+        # Persist telemetry snapshot every 5 ticks to avoid unbounded DB growth
+        if engine.state.tick % 5 == 0:
+            for d in engine.state.drones.values():
+                db.add(
+                    Telemetry(
+                        drone_id=d.id,
+                        simulation_id=simulation_id,
+                        battery_percentage=d.battery_pct,
+                        motor_temperature=d.motor_temperature,
+                        vibration=d.vibration,
+                        gps_drift=d.gps_drift,
+                        signal_strength=d.signal_strength,
+                        sensor_data={"status": d.status, "fault_mode": d.fault_mode},
+                    )
+                )
+        if engine.state.status == "completed":
+            sim_row = db.get(Simulation, simulation_id)
+            if sim_row:
+                sim_row.simulation_status = "completed"
+                sim_row.end_time = datetime.now(timezone.utc)
         db.commit()
         return {**step_info, "ai_replan": replan_info, "state": self.serialize_state(simulation_id)}
+
+    def reset_simulation(self, db: Session, simulation_id: str) -> dict[str, Any]:
+        """Reset an active simulation back to its initial scenario state."""
+        old_engine = self.get_engine(simulation_id)
+        scenario = ScenarioRepository(db).get_by_id(old_engine.state.scenario_id)
+        if not scenario:
+            raise ResourceNotFoundError(f"Scenario {old_engine.state.scenario_id} not found.")
+
+        cfg = scenario.configuration or {}
+        base_station = cfg.get("base_station", {"lat": 37.7535, "lon": -122.4280})
+        drones_map = {
+            d.id: SimulatedDrone(
+                id=d.id,
+                drone_name=d.drone_name,
+                lat=float((d.current_position or base_station)["lat"]),
+                lon=float((d.current_position or base_station)["lon"]),
+                battery_pct=float(d.current_battery),
+                flight_speed_mps=float(d.flight_speed),
+                max_range_m=float(d.max_range),
+                payload_capacity_kg=float(d.payload_capacity),
+                thermal_capable=bool(d.thermal_capable),
+                health_score=float(d.health_score),
+                status="Available",
+            )
+            for d in scenario.drones
+        }
+        targets_map = {
+            t.id: SimulatedTarget(
+                id=t.id,
+                name=t.name,
+                lat=float(t.latitude),
+                lon=float(t.longitude),
+                priority=int(t.priority),
+                thermal_required=bool((t.sensor_requirements or {}).get("thermal", False)),
+                status="pending",
+            )
+            for t in scenario.rescue_targets
+        }
+        new_state = SimulationState(
+            simulation_id=simulation_id,
+            scenario_id=scenario.id,
+            status="created",
+            random_seed=old_engine.state.random_seed,
+            base_station=base_station,
+            wind_speed_mps=float(cfg.get("wind_speed_mps", 5.0)),
+            drones=drones_map,
+            targets=targets_map,
+        )
+        self._engines[simulation_id] = SimulationEngine(new_state, old_engine.planner)
+        return self.serialize_state(simulation_id)
 
     def serialize_state(self, simulation_id: str) -> dict[str, Any]:
         engine = self.get_engine(simulation_id)

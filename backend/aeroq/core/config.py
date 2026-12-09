@@ -17,6 +17,11 @@ class Settings(BaseSettings):
     # while docker-compose sets PostgreSQL explicitly.
     database_url: str = "sqlite:///./aeroq_local.db"
 
+    # Optional Supabase configuration (read from .env)
+    supabase_url: str = ""
+    supabase_anon_key: str = ""
+    supabase_service_role_key: str = ""
+
     models_dir: Path = Path(__file__).resolve().parents[2] / "models"
     data_dir: Path = Path(__file__).resolve().parents[2] / "data"
 

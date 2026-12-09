@@ -122,3 +122,11 @@ def update_speed(simulation_id: str, payload: SpeedUpdateRequest) -> dict:
         return simulation_manager.serialize_state(simulation_id)
     except ResourceNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.post("/{simulation_id}/reset")
+def reset_simulation(simulation_id: str, db: Session = Depends(get_db)) -> dict:
+    try:
+        return simulation_manager.reset_simulation(db, simulation_id)
+    except ResourceNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc

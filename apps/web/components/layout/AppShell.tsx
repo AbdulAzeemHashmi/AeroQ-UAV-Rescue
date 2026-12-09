@@ -8,6 +8,7 @@ import {
   BarChart3,
   BrainCircuit,
   Cpu,
+  History,
   Home,
   Info,
   LayoutDashboard,
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
   { href: "/quantum-lab", label: "Quantum Lab", icon: Atom },
   { href: "/ai-lab", label: "AI Health Lab", icon: BrainCircuit },
   { href: "/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/history", label: "Simulation History", icon: History },
   { href: "/about", label: "About AeroQ", icon: Info },
 ];
 
