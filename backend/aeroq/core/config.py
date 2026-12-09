@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     data_dir: Path = Path(__file__).resolve().parents[2] / "data"
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(str(Path(__file__).resolve().parents[3] / ".env"), ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )

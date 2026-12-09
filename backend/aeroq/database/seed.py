@@ -158,7 +158,12 @@ def seed_database(db: Session | None = None) -> int:
         for item in SAMPLE_SCENARIOS:
             existing = session.scalar(select(Scenario).where(Scenario.id == item["id"]))
             if existing is not None:
-                continue
+                # Upgrade legacy San Francisco seed to Shakarparian Parade Ground, Islamabad
+                if existing.id == "scn-earthquake-01" and "San Francisco" in (existing.location_name or ""):
+                    session.delete(existing)
+                    session.flush()
+                else:
+                    continue
             scenario = Scenario(
                 id=item["id"],
                 name=item["name"],

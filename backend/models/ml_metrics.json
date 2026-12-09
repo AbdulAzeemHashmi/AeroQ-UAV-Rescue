@@ -25,7 +25,7 @@
   "classical_gru": {
     "model_name": "Classical GRU",
     "architecture": "LayerNorm -> GRU(7->32) -> Linear(32->16) -> ReLU -> Linear(16->3)",
-    "training_time_s": 11.102,
+    "training_time_s": 14.157,
     "history": [
       {
         "epoch": 1,
@@ -122,7 +122,7 @@
         30
       ]
     ],
-    "inference_ms_per_sample": 0.0615,
+    "inference_ms_per_sample": 0.079,
     "test_samples": 84
   },
   "hybrid_quantum_gru": {
@@ -130,7 +130,7 @@
     "architecture": "LayerNorm -> GRU(7->32) -> Linear(32->4) -> pi*Tanh -> 4-Qubit PennyLane VQC -> Linear(4->3)",
     "n_qubits": 4,
     "n_qlayers": 2,
-    "training_time_s": 11.893,
+    "training_time_s": 13.538,
     "history": [
       {
         "epoch": 1,
@@ -227,7 +227,7 @@
         30
       ]
     ],
-    "inference_ms_per_sample": 0.3435,
+    "inference_ms_per_sample": 0.3616,
     "test_samples": 84
   }
 }
