@@ -12,10 +12,15 @@ export function ApiStatusBanner({ error }: { error: unknown }) {
       <div className="space-y-1">
         <div className="font-semibold">Backend API Unreachable ({API_BASE_URL})</div>
         <div className="text-rose-700">
-          {msg}. Start the FastAPI server:{" "}
+          {msg}. Run{" "}
           <code className="px-1.5 py-0.5 rounded bg-rose-100 font-mono">
-            cd backend; .\.venv\Scripts\uvicorn.exe aeroq.main:app --reload --port 8000
+            .\start-backend.ps1
+          </code>{" "}
+          from the project root (or{" "}
+          <code className="px-1.5 py-0.5 rounded bg-rose-100 font-mono">
+            cd backend; .\.venv\Scripts\python.exe -m uvicorn aeroq.main:app --reload --port 8000
           </code>
+          ).
         </div>
       </div>
     </div>
