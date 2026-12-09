@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Battery, Cpu, Plane, Radio } from "lucide-react";
+import { ApiStatusBanner } from "@/components/layout/ApiStatusBanner";
 import { api } from "@/lib/api";
 
 export default function DronesPage() {
@@ -15,6 +16,9 @@ export default function DronesPage() {
           Simulated drone specifications, sensor capabilities, battery reserves, and health status.
         </p>
       </div>
+
+      <ApiStatusBanner error={dronesQ.error} />
+      {dronesQ.isLoading && <div className="text-sm text-slate-500">Loading drone fleet...</div>}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {(dronesQ.data || []).map((d: any) => (

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { AlertTriangle, Pause, Play, Rocket, RotateCcw, StepForward } from "lucide-react";
+import { ApiStatusBanner } from "@/components/layout/ApiStatusBanner";
 import { api } from "@/lib/api";
 import { useSimStore } from "@/store/simStore";
 
@@ -89,7 +90,35 @@ export default function SimulationsPage() {
 
   const cfg = currentScenario?.configuration || {};
   const center = cfg.center || { lat: 33.686, lon: 73.0715 };
-  const targets = simState?.targets || [];
+
+  // Show scenario's initial drones & targets on the map even before Deploy Swarm is clicked
+  const mapDrones =
+    simState?.drones ||
+    (currentScenario?.drones || []).map((d: any) => ({
+      id: d.id,
+      drone_name: d.drone_name,
+      lat: d.current_position?.lat ?? center.lat,
+      lon: d.current_position?.lon ?? center.lon,
+      battery_pct: d.current_battery,
+      health_score: d.health_score,
+      status: d.operational_status || "Available",
+      motor_temperature: 44,
+      vibration: 0.14,
+      route: [],
+    }));
+
+  const targets =
+    simState?.targets ||
+    (currentScenario?.rescue_targets || []).map((t: any) => ({
+      id: t.id,
+      name: t.name,
+      lat: t.latitude,
+      lon: t.longitude,
+      priority: t.priority,
+      thermal_required: Boolean(t.sensor_requirements?.thermal),
+      status: t.status || "pending",
+    }));
+
   const rescuedCount = targets.filter((t: any) => t.status === "rescued").length;
   const rescuePct = targets.length > 0 ? Math.round((rescuedCount / targets.length) * 100) : 0;
 
@@ -107,13 +136,20 @@ export default function SimulationsPage() {
           <select
             value={selectedScenarioId}
             onChange={(e) => setSelectedScenarioId(e.target.value)}
-            className="px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 shadow-sm"
+            aria-label="Select Disaster Scenario"
+            className="px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 shadow-sm min-w-[220px]"
           >
-            {(scenariosQ.data || []).map((s: any) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
+            {(scenariosQ.data || []).length > 0 ? (
+              (scenariosQ.data || []).map((s: any) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))
+            ) : (
+              <option value="scn-earthquake-01">
+                {scenariosQ.isLoading ? "Loading scenarios..." : "Shakarparian Parade Ground Earthquake"}
               </option>
-            ))}
+            )}
           </select>
 
           <select
@@ -178,6 +214,7 @@ export default function SimulationsPage() {
         </div>
       </div>
 
+      <ApiStatusBanner error={scenariosQ.error} />
       {errorMsg && (
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
           {errorMsg}
@@ -191,7 +228,7 @@ export default function SimulationsPage() {
             obstacles={cfg.obstacles || []}
             noFlyZones={cfg.no_fly_zones || []}
             hazardZones={cfg.hazard_zones || []}
-            drones={simState?.drones || []}
+            drones={mapDrones}
             targets={targets}
           />
           <div className="flex flex-wrap gap-4 text-xs text-slate-600 px-1">

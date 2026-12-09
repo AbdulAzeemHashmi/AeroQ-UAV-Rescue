@@ -3,6 +3,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Atom, Play } from "lucide-react";
+import { ApiStatusBanner } from "@/components/layout/ApiStatusBanner";
 import {
   Bar,
   BarChart,
@@ -53,6 +54,7 @@ export default function QuantumLabPage() {
       </div>
 
       {/* Controls */}
+      <ApiStatusBanner error={scenariosQ.error || benchMut.error} />
       <div className="rounded-xl border border-slate-200 bg-white p-5 grid grid-cols-1 md:grid-cols-6 gap-4 items-end shadow-sm">
         <div className="md:col-span-2">
           <label className="block text-xs text-slate-600 font-medium mb-1">Scenario</label>
@@ -61,11 +63,15 @@ export default function QuantumLabPage() {
             onChange={(e) => setScenarioId(e.target.value)}
             className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900"
           >
-            {(scenariosQ.data || []).map((s: any) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
-              </option>
-            ))}
+            {(scenariosQ.data || []).length > 0 ? (
+              (scenariosQ.data || []).map((s: any) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))
+            ) : (
+              <option value="scn-earthquake-01">Shakarparian Parade Ground Earthquake</option>
+            )}
           </select>
         </div>
 

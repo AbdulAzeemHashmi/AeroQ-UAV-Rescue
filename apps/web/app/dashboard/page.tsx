@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { Activity, Atom, Battery, BrainCircuit, Plane, Target } from "lucide-react";
+import { ApiStatusBanner } from "@/components/layout/ApiStatusBanner";
 import { api } from "@/lib/api";
 
 export default function DashboardPage() {
@@ -35,6 +36,7 @@ export default function DashboardPage() {
       </div>
 
       {/* System Status Banner */}
+      <ApiStatusBanner error={healthQ.error || overviewQ.error} />
       <div className="rounded-xl border border-slate-200 bg-white p-4 flex flex-wrap gap-4 items-center justify-between text-xs shadow-sm">
         <div className="flex flex-wrap gap-5">
           <span className="text-slate-600">
