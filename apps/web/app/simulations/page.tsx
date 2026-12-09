@@ -9,7 +9,7 @@ import { useSimStore } from "@/store/simStore";
 
 const SimulationMap = dynamic(
   () => import("@/components/maps/SimulationMap").then((m) => m.SimulationMap),
-  { ssr: false, loading: () => <div className="h-[520px] rounded-xl bg-slate-900 animate-pulse" /> }
+  { ssr: false, loading: () => <div className="h-[520px] rounded-xl bg-slate-100 animate-pulse" /> }
 );
 
 export default function SimulationsPage() {
@@ -88,7 +88,7 @@ export default function SimulationsPage() {
   }, [autoRunning, activeSimulationId]);
 
   const cfg = currentScenario?.configuration || {};
-  const center = cfg.center || { lat: 37.76, lon: -122.42 };
+  const center = cfg.center || { lat: 33.686, lon: 73.0715 };
   const targets = simState?.targets || [];
   const rescuedCount = targets.filter((t: any) => t.status === "rescued").length;
   const rescuePct = targets.length > 0 ? Math.round((rescuedCount / targets.length) * 100) : 0;
@@ -97,8 +97,8 @@ export default function SimulationsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Live UAV Swarm Simulation</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="text-2xl font-bold text-slate-900">Live UAV Swarm Simulation</h1>
+          <p className="text-sm text-slate-600">
             QAOA mission assignment + A* routing + Hybrid Quantum GRU fault detection &amp; replanning.
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function SimulationsPage() {
           <select
             value={selectedScenarioId}
             onChange={(e) => setSelectedScenarioId(e.target.value)}
-            className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white"
+            className="px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 shadow-sm"
           >
             {(scenariosQ.data || []).map((s: any) => (
               <option key={s.id} value={s.id}>
@@ -119,7 +119,7 @@ export default function SimulationsPage() {
           <select
             value={method}
             onChange={(e) => setMethod(e.target.value as "qaoa" | "greedy")}
-            className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white"
+            className="px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 shadow-sm"
           >
             <option value="qaoa">QAOA Optimizer</option>
             <option value="greedy">Greedy Baseline</option>
@@ -128,7 +128,7 @@ export default function SimulationsPage() {
           <button
             onClick={() => createMut.mutate()}
             disabled={createMut.isPending}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-sm disabled:opacity-50 shadow-sm"
           >
             <Rocket className="w-4 h-4" />
             {createMut.isPending ? "Optimizing..." : "Deploy Swarm"}
@@ -138,7 +138,7 @@ export default function SimulationsPage() {
             <>
               <button
                 onClick={() => setAutoRunning((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 text-sm text-white hover:border-slate-500"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 hover:bg-slate-50 shadow-sm"
               >
                 {autoRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                 {autoRunning ? "Pause" : "Resume"}
@@ -146,7 +146,7 @@ export default function SimulationsPage() {
               <button
                 onClick={() => stepMut.mutate()}
                 disabled={stepMut.isPending}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 text-sm text-white hover:border-slate-500"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 hover:bg-slate-50 shadow-sm"
               >
                 <StepForward className="w-4 h-4" />
                 Step
@@ -154,7 +154,7 @@ export default function SimulationsPage() {
               <button
                 onClick={() => resetMut.mutate()}
                 disabled={resetMut.isPending}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 text-sm text-white hover:border-slate-500"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 hover:bg-slate-50 shadow-sm"
               >
                 <RotateCcw className="w-4 h-4" />
                 Reset
@@ -166,7 +166,7 @@ export default function SimulationsPage() {
                   setSpeed(val);
                   speedMut.mutate(val);
                 }}
-                className="px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
+                className="px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-800 shadow-sm"
                 title="Simulation Speed"
               >
                 <option value={1}>1x Speed</option>
@@ -179,13 +179,13 @@ export default function SimulationsPage() {
       </div>
 
       {errorMsg && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+        <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
           {errorMsg}
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="lg:col-span-2 space-y-3">
+        <div className="lg:col-span-2 rounded-xl border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
           <SimulationMap
             center={center}
             obstacles={cfg.obstacles || []}
@@ -194,13 +194,12 @@ export default function SimulationsPage() {
             drones={simState?.drones || []}
             targets={targets}
           />
-          {/* Map Legend */}
-          <div className="flex flex-wrap gap-4 text-xs text-slate-400 px-1">
+          <div className="flex flex-wrap gap-4 text-xs text-slate-600 px-1">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-cyan-500 border border-white" /> Drone (In Flight)
+              <span className="w-2.5 h-2.5 rounded-full bg-cyan-500 border border-slate-400" /> Drone (In Flight)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500 border border-white" /> Drone (Degraded)
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-500 border border-slate-400" /> Drone (Degraded)
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Target (Pending)
@@ -209,7 +208,7 @@ export default function SimulationsPage() {
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Target (Rescued)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-2 bg-red-500/40 border border-red-500" /> No-Fly Zone
+              <span className="w-3 h-2 bg-red-500/30 border border-red-500" /> No-Fly Zone
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-2 bg-amber-500/30 border border-amber-500" /> Hazard Zone
@@ -219,17 +218,17 @@ export default function SimulationsPage() {
 
         {/* Side Panel: Drones & Events */}
         <div className="space-y-4">
-          <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-4 space-y-2.5">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>Tick: <strong className="text-white">{simState?.tick ?? 0}</strong></span>
-              <span>Replans: <strong className="text-cyan-400">{simState?.replanning_count ?? 0}</strong></span>
-              <span>Faults: <strong className="text-amber-400">{simState?.failure_count ?? 0}</strong></span>
+          <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5 shadow-sm">
+            <div className="flex items-center justify-between text-xs text-slate-600">
+              <span>Tick: <strong className="text-slate-900">{simState?.tick ?? 0}</strong></span>
+              <span>Replans: <strong className="text-cyan-700">{simState?.replanning_count ?? 0}</strong></span>
+              <span>Faults: <strong className="text-amber-600">{simState?.failure_count ?? 0}</strong></span>
             </div>
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>Status: <strong className="text-emerald-400 uppercase">{simState?.status || "idle"}</strong></span>
-              <span>Rescued: <strong className="text-white">{rescuedCount}/{targets.length}</strong></span>
+            <div className="flex items-center justify-between text-xs text-slate-600">
+              <span>Status: <strong className="text-emerald-600 uppercase">{simState?.status || "idle"}</strong></span>
+              <span>Rescued: <strong className="text-slate-900">{rescuedCount}/{targets.length}</strong></span>
             </div>
-            <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
               <div
                 className="h-full bg-emerald-500 transition-all duration-300"
                 style={{ width: `${rescuePct}%` }}
@@ -237,25 +236,25 @@ export default function SimulationsPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-4 space-y-2.5 max-h-[250px] overflow-y-auto">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-slate-400">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5 max-h-[250px] overflow-y-auto shadow-sm">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-slate-500">
               Active Fleet &amp; Fault Injection
             </h2>
             {(simState?.drones || []).map((d: any) => (
               <div
                 key={d.id}
-                className="p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-2 text-xs"
+                className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs"
               >
                 <div>
-                  <div className="font-semibold text-white">{d.drone_name}</div>
-                  <div className="text-slate-400">
+                  <div className="font-semibold text-slate-900">{d.drone_name}</div>
+                  <div className="text-slate-600">
                     {d.status} • {d.battery_pct}% • {d.motor_temperature}°C
                   </div>
                 </div>
                 {d.status === "In Flight" && (
                   <button
                     onClick={() => faultMut.mutate(d.id)}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-medium"
                     title="Simulate motor degradation"
                   >
                     <AlertTriangle className="w-3 h-3" />
@@ -266,17 +265,17 @@ export default function SimulationsPage() {
             ))}
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-4 space-y-2 max-h-[200px] overflow-y-auto">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-slate-400">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2 max-h-[200px] overflow-y-auto shadow-sm">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-slate-500">
               Mission Event Log
             </h2>
             {(simState?.events || [])
               .slice()
               .reverse()
               .map((ev: any, i: number) => (
-                <div key={i} className="text-xs border-l-2 border-cyan-500/40 pl-2 py-0.5">
+                <div key={i} className="text-xs border-l-2 border-cyan-600/50 pl-2 py-0.5">
                   <span className="font-mono text-slate-500">[t={ev.tick}]</span>{" "}
-                  <span className="text-slate-300">{ev.description}</span>
+                  <span className="text-slate-700">{ev.description}</span>
                 </div>
               ))}
           </div>

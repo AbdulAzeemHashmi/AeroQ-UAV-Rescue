@@ -19,7 +19,7 @@ def plan_route(payload: RoutePlanRequest, db: Session = Depends(get_db)) -> dict
         raise HTTPException(status_code=404, detail="Scenario not found.")
     cfg = scenario.configuration or {}
     planner = AStarRoutePlanner(
-        bounds=cfg.get("bounds", {"min_lat": 37.75, "max_lat": 37.77, "min_lon": -122.43, "max_lon": -122.41}),
+        bounds=cfg.get("bounds", {"min_lat": 33.6780, "max_lat": 33.6940, "min_lon": 73.0615, "max_lon": 73.0815}),
         obstacles=cfg.get("obstacles", []),
         no_fly_zones=cfg.get("no_fly_zones", []),
         hazard_zones=cfg.get("hazard_zones", []),

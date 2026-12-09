@@ -24,7 +24,7 @@ def _load_scenario_qubo(db: Session, scenario_id: str, max_qubits: int):
     if not scenario:
         raise HTTPException(status_code=404, detail=f"Scenario {scenario_id} not found.")
     cfg = scenario.configuration or {}
-    base = cfg.get("base_station", {"lat": 37.7535, "lon": -122.4280})
+    base = cfg.get("base_station", {"lat": 33.6805, "lon": 73.0645})
     hazards = cfg.get("hazard_zones", [])
     wind = float(cfg.get("wind_speed_mps", 5.0))
     drones = [

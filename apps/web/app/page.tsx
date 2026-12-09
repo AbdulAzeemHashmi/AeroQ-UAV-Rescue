@@ -26,15 +26,15 @@ const CAPABILITIES = [
 
 export default function LandingPage() {
   return (
-    <div className="space-y-10 py-4">
-      <section className="rounded-2xl border border-slate-800 bg-gradient-to-b from-[#0f172a] to-[#070b14] p-8 lg:p-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono mb-5">
+    <div className="space-y-8 py-2">
+      <section className="rounded-2xl border border-slate-200 bg-white p-8 lg:p-12 shadow-sm">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800 text-xs font-mono mb-5">
           QUANTUM-AI AUTONOMOUS UAV SWARM
         </div>
-        <h1 className="text-3xl lg:text-5xl font-bold tracking-tight text-white max-w-3xl">
+        <h1 className="text-3xl lg:text-5xl font-bold tracking-tight text-slate-900 max-w-3xl">
           AeroQ: Quantum-AI Search &amp; Rescue Command Platform
         </h1>
-        <p className="mt-4 text-slate-300 max-w-2xl text-base lg:text-lg leading-relaxed">
+        <p className="mt-4 text-slate-600 max-w-2xl text-base lg:text-lg leading-relaxed">
           A research-oriented disaster response simulator uniting Qiskit QAOA mission
           assignment, PennyLane + PyTorch hybrid quantum deep learning, and risk-aware A*
           pathfinding for resilient autonomous UAV coordination.
@@ -42,20 +42,20 @@ export default function LandingPage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-sm transition-colors shadow-sm"
           >
             Open Command Center
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             href="/simulations"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-700 hover:border-slate-500 bg-slate-900/80 text-slate-100 font-medium text-sm transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 bg-white text-slate-800 font-medium text-sm transition-colors"
           >
             Launch Live Simulation
           </Link>
           <Link
             href="/quantum-lab"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-700 hover:border-slate-500 bg-slate-900/80 text-slate-100 font-medium text-sm transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 bg-white text-slate-800 font-medium text-sm transition-colors"
           >
             Quantum Laboratory
           </Link>
@@ -68,38 +68,38 @@ export default function LandingPage() {
           return (
             <div
               key={c.title}
-              className="rounded-xl border border-slate-800 bg-[#0b1120] p-6 space-y-2.5"
+              className="rounded-xl border border-slate-200 bg-white p-6 space-y-2.5 shadow-sm"
             >
-              <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+              <div className="w-9 h-9 rounded-lg bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700">
                 <Icon className="w-5 h-5" />
               </div>
-              <h2 className="text-lg font-semibold text-slate-100">{c.title}</h2>
-              <p className="text-sm text-slate-400 leading-relaxed">{c.desc}</p>
+              <h2 className="text-lg font-semibold text-slate-900">{c.title}</h2>
+              <p className="text-sm text-slate-600 leading-relaxed">{c.desc}</p>
             </div>
           );
         })}
       </section>
 
-      <section className="rounded-xl border border-slate-800 bg-[#0b1120] p-6">
-        <h2 className="text-sm font-mono uppercase tracking-wider text-slate-400 mb-3">
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-sm font-mono uppercase tracking-wider text-slate-500 mb-3">
           Technology Stack &amp; Scope Notice
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
           <div>
-            <div className="text-slate-400 text-xs">Frontend</div>
-            <div className="text-slate-100 font-medium">Next.js, React Leaflet, Recharts</div>
+            <div className="text-slate-500 text-xs">Frontend</div>
+            <div className="text-slate-900 font-medium">Next.js, React Leaflet, Recharts</div>
           </div>
           <div>
-            <div className="text-slate-400 text-xs">Backend</div>
-            <div className="text-slate-100 font-medium">FastAPI, SQLAlchemy, PostgreSQL</div>
+            <div className="text-slate-500 text-xs">Backend</div>
+            <div className="text-slate-900 font-medium">FastAPI, SQLAlchemy, PostgreSQL</div>
           </div>
           <div>
-            <div className="text-slate-400 text-xs">Quantum</div>
-            <div className="text-slate-100 font-medium">Qiskit, Qiskit Aer, PennyLane</div>
+            <div className="text-slate-500 text-xs">Quantum</div>
+            <div className="text-slate-900 font-medium">Qiskit, Qiskit Aer, PennyLane</div>
           </div>
           <div>
-            <div className="text-slate-400 text-xs">AI / ML</div>
-            <div className="text-slate-100 font-medium">PyTorch GRU + PennyLane VQC</div>
+            <div className="text-slate-500 text-xs">AI / ML</div>
+            <div className="text-slate-900 font-medium">PyTorch GRU + PennyLane VQC</div>
           </div>
         </div>
         <p className="mt-4 text-xs text-slate-500">

@@ -49,11 +49,11 @@ class SimulationManager:
         db.commit()
 
         cfg = scenario.configuration or {}
-        bounds = cfg.get("bounds", {"min_lat": 37.75, "max_lat": 37.77, "min_lon": -122.43, "max_lon": -122.41})
+        bounds = cfg.get("bounds", {"min_lat": 33.6780, "max_lat": 33.6940, "min_lon": 73.0615, "max_lon": 73.0815})
         obstacles = cfg.get("obstacles", [])
         no_fly = cfg.get("no_fly_zones", [])
         hazards = cfg.get("hazard_zones", [])
-        base_station = cfg.get("base_station", {"lat": 37.7535, "lon": -122.4280})
+        base_station = cfg.get("base_station", {"lat": 33.6805, "lon": 73.0645})
         wind_speed = float(cfg.get("wind_speed_mps", 5.0))
 
         planner = AStarRoutePlanner(

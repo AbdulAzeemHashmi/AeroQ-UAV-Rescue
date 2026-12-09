@@ -37,37 +37,37 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-[#070b14] text-slate-200">
+    <div className="min-h-screen flex bg-[#f8fafc] text-slate-900">
       {/* Mobile overlay */}
       {open && (
         <div
-          className="fixed inset-0 bg-black/60 z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-900/40 z-40 lg:hidden"
           onClick={() => setOpen(false)}
         />
       )}
 
-      {/* Sidebar */}
+      {/* Grey Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-[#0b1120] border-r border-slate-800/80 flex flex-col transition-transform duration-200 ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-[#e5e7eb] border-r border-slate-300 flex flex-col transition-transform duration-200 ${
           open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
-        <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800/80">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-slate-300">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+            <div className="w-8 h-8 rounded-lg bg-cyan-600 flex items-center justify-center text-white shadow-sm">
               <Cpu className="w-4 h-4" />
             </div>
             <div>
-              <div className="font-semibold tracking-wide text-slate-100 leading-none">
-                AERO<span className="text-cyan-400">Q</span>
+              <div className="font-bold tracking-wide text-slate-900 leading-none">
+                AERO<span className="text-cyan-700">Q</span>
               </div>
-              <div className="text-[10px] uppercase tracking-widest text-slate-400 mt-1">
+              <div className="text-[10px] uppercase tracking-widest text-slate-600 mt-1">
                 Quantum-AI SAR
               </div>
             </div>
           </Link>
           <button
-            className="lg:hidden text-slate-400 hover:text-white"
+            className="lg:hidden text-slate-600 hover:text-slate-900"
             onClick={() => setOpen(false)}
             aria-label="Close sidebar"
           >
@@ -86,8 +86,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 onClick={() => setOpen(false)}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   active
-                    ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"
-                    : "text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 border border-transparent"
+                    ? "bg-white text-cyan-700 border border-slate-300 shadow-sm"
+                    : "text-slate-700 hover:text-slate-950 hover:bg-slate-300/60 border border-transparent"
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -97,30 +97,30 @@ export function AppShell({ children }: { children: ReactNode }) {
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-800/80 text-[11px] text-slate-500 leading-relaxed">
-          <div className="font-medium text-slate-400 mb-0.5">Research Simulation</div>
+        <div className="p-4 border-t border-slate-300 text-[11px] text-slate-600 leading-relaxed">
+          <div className="font-semibold text-slate-800 mb-0.5">Research Simulation</div>
           Simulated UAV telemetry &amp; local Qiskit/PennyLane execution.
         </div>
       </aside>
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 border-b border-slate-800/80 bg-[#0b1120]/70 backdrop-blur px-4 lg:px-6 flex items-center justify-between sticky top-0 z-30">
+      {/* Main Content on Off-White Canvas */}
+      <div className="flex-1 flex flex-col min-w-0 bg-[#f8fafc]">
+        <header className="h-14 border-b border-slate-200 bg-white/95 backdrop-blur px-4 lg:px-6 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
-              className="lg:hidden text-slate-300 hover:text-white"
+              className="lg:hidden text-slate-700 hover:text-slate-950"
               onClick={() => setOpen(true)}
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-mono uppercase tracking-wider text-slate-500">
               Autonomous Disaster Search &amp; Rescue Platform
             </span>
           </div>
           <div className="flex items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               SIMULATION MODE
             </span>
           </div>

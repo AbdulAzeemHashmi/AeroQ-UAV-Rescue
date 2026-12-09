@@ -46,15 +46,15 @@ export default function AILabPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">AI &amp; Hybrid Quantum Health Laboratory</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="text-2xl font-bold text-slate-900">AI &amp; Hybrid Quantum Health Laboratory</h1>
+          <p className="text-sm text-slate-600">
             PyTorch GRU vs. Hybrid Quantum GRU (4-qubit PennyLane VQC) trained on synthetic UAV telemetry sequences.
           </p>
         </div>
         <button
           onClick={() => trainMut.mutate()}
           disabled={trainMut.isPending}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-sm disabled:opacity-50 shadow-sm"
         >
           <RefreshCw className={`w-4 h-4 ${trainMut.isPending ? "animate-spin" : ""}`} />
           {trainMut.isPending ? "Training Models..." : "Retrain Both Models"}
@@ -65,31 +65,31 @@ export default function AILabPage() {
         <>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {[c, h].map((model: any) => (
-              <div key={model.model_name} className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 space-y-3">
+              <div key={model.model_name} className="rounded-xl border border-slate-200 bg-white p-5 space-y-3 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-semibold text-white flex items-center gap-2">
-                    <BrainCircuit className="w-4 h-4 text-cyan-400" />
+                  <h2 className="font-semibold text-slate-900 flex items-center gap-2">
+                    <BrainCircuit className="w-4 h-4 text-cyan-600" />
                     {model.model_name}
                   </h2>
-                  <span className="text-xs font-mono text-slate-400">{model.param_count} params</span>
+                  <span className="text-xs font-mono text-slate-500">{model.param_count} params</span>
                 </div>
-                <div className="text-xs font-mono text-slate-400">{model.architecture}</div>
+                <div className="text-xs font-mono text-slate-500">{model.architecture}</div>
                 <div className="grid grid-cols-4 gap-2 pt-2 text-center">
-                  <div className="rounded-lg bg-slate-900 p-2.5">
-                    <div className="text-[11px] text-slate-400">Accuracy</div>
-                    <div className="text-base font-bold text-white">{(model.accuracy * 100).toFixed(1)}%</div>
+                  <div className="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                    <div className="text-[11px] text-slate-500">Accuracy</div>
+                    <div className="text-base font-bold text-slate-900">{(model.accuracy * 100).toFixed(1)}%</div>
                   </div>
-                  <div className="rounded-lg bg-slate-900 p-2.5">
-                    <div className="text-[11px] text-slate-400">Macro F1</div>
-                    <div className="text-base font-bold text-cyan-300">{model.f1_macro}</div>
+                  <div className="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                    <div className="text-[11px] text-slate-500">Macro F1</div>
+                    <div className="text-base font-bold text-cyan-700">{model.f1_macro}</div>
                   </div>
-                  <div className="rounded-lg bg-slate-900 p-2.5">
-                    <div className="text-[11px] text-slate-400">Train Time</div>
-                    <div className="text-base font-bold text-white">{model.training_time_s}s</div>
+                  <div className="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                    <div className="text-[11px] text-slate-500">Train Time</div>
+                    <div className="text-base font-bold text-slate-900">{model.training_time_s}s</div>
                   </div>
-                  <div className="rounded-lg bg-slate-900 p-2.5">
-                    <div className="text-[11px] text-slate-400">Infer/Sample</div>
-                    <div className="text-base font-bold text-white">{model.inference_ms_per_sample}ms</div>
+                  <div className="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                    <div className="text-[11px] text-slate-500">Infer/Sample</div>
+                    <div className="text-base font-bold text-slate-900">{model.inference_ms_per_sample}ms</div>
                   </div>
                 </div>
               </div>
@@ -98,8 +98,8 @@ export default function AILabPage() {
 
           {/* Training Curves & Confusion Matrices */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5">
-              <h2 className="font-semibold text-white mb-4">Validation Loss Convergence</h2>
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="font-semibold text-slate-900 mb-4">Validation Loss Convergence</h2>
               <div className="h-60">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart
@@ -109,24 +109,24 @@ export default function AILabPage() {
                       HybridQuantum: h.history?.[idx]?.val_loss,
                     }))}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                    <XAxis dataKey="epoch" stroke="#94a3b8" fontSize={11} />
-                    <YAxis stroke="#94a3b8" fontSize={11} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <XAxis dataKey="epoch" stroke="#475569" fontSize={11} />
+                    <YAxis stroke="#475569" fontSize={11} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: "#0f172a", borderColor: "#1e293b", color: "#fff" }}
+                      contentStyle={{ backgroundColor: "#ffffff", borderColor: "#cbd5e1", color: "#0f172a" }}
                     />
                     <Legend />
-                    <Line type="monotone" dataKey="Classical" stroke="#94a3b8" strokeWidth={2} />
-                    <Line type="monotone" dataKey="HybridQuantum" stroke="#06b6d4" strokeWidth={2} />
+                    <Line type="monotone" dataKey="Classical" stroke="#64748b" strokeWidth={2} />
+                    <Line type="monotone" dataKey="HybridQuantum" stroke="#0891b2" strokeWidth={2} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 space-y-4">
-              <h2 className="font-semibold text-white">Test Confusion Matrix (Hybrid QGRU)</h2>
-              <table className="w-full text-xs text-center border border-slate-800">
-                <thead className="bg-slate-900 text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4 shadow-sm">
+              <h2 className="font-semibold text-slate-900">Test Confusion Matrix (Hybrid QGRU)</h2>
+              <table className="w-full text-xs text-center border border-slate-200">
+                <thead className="bg-slate-50 text-slate-600">
                   <tr>
                     <th className="p-2 text-left">True \ Pred</th>
                     <th className="p-2">Normal</th>
@@ -134,15 +134,15 @@ export default function AILabPage() {
                     <th className="p-2">Critical</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800">
+                <tbody className="divide-y divide-slate-200">
                   {["Normal", "Degraded", "Critical"].map((label, rIdx) => (
                     <tr key={label}>
-                      <td className="p-2 text-left font-medium text-slate-200">{label}</td>
+                      <td className="p-2 text-left font-medium text-slate-900">{label}</td>
                       {(h.confusion_matrix?.[rIdx] || [0, 0, 0]).map((val: number, cIdx: number) => (
                         <td
                           key={cIdx}
                           className={`p-2 font-mono ${
-                            rIdx === cIdx ? "text-emerald-400 font-bold" : "text-slate-400"
+                            rIdx === cIdx ? "text-emerald-600 font-bold" : "text-slate-500"
                           }`}
                         >
                           {val}
@@ -159,13 +159,13 @@ export default function AILabPage() {
           </div>
 
           {/* Interactive Inference Tester */}
-          <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 space-y-4">
-            <h2 className="font-semibold text-white">Live Hybrid Quantum GRU Inference Test</h2>
+          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4 shadow-sm">
+            <h2 className="font-semibold text-slate-900">Live Hybrid Quantum GRU Inference Test</h2>
             <div className="flex flex-wrap items-center gap-3">
               <select
                 value={testRegime}
                 onChange={(e) => setTestRegime(e.target.value as any)}
-                className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white"
+                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900"
               >
                 <option value="normal">Simulated Nominal Flight Telemetry</option>
                 <option value="degraded">Simulated Motor Bearing Degradation</option>
@@ -174,20 +174,20 @@ export default function AILabPage() {
               <button
                 onClick={() => predictMut.mutate()}
                 disabled={predictMut.isPending}
-                className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm"
+                className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm"
               >
                 Run Hybrid QGRU Inference
               </button>
             </div>
             {predictMut.data && (
-              <div className="p-4 rounded-lg bg-slate-900 border border-slate-800 text-sm flex flex-wrap gap-6 items-center">
+              <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm flex flex-wrap gap-6 items-center">
                 <div>
-                  Prediction: <strong className="text-cyan-300">{predictMut.data.prediction}</strong>
+                  Prediction: <strong className="text-cyan-700">{predictMut.data.prediction}</strong>
                 </div>
                 <div>
-                  Confidence: <strong className="text-white">{(predictMut.data.confidence * 100).toFixed(1)}%</strong>
+                  Confidence: <strong className="text-slate-900">{(predictMut.data.confidence * 100).toFixed(1)}%</strong>
                 </div>
-                <div className="text-xs font-mono text-slate-400">
+                <div className="text-xs font-mono text-slate-600">
                   Probs: {JSON.stringify(predictMut.data.probabilities)}
                 </div>
               </div>

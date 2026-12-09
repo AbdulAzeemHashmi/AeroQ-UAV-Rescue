@@ -24,7 +24,7 @@ export function SimulationMap({
     <MapContainer
       center={[center.lat, center.lon]}
       zoom={15}
-      className="w-full h-[520px] rounded-xl border border-slate-800 z-0"
+      className="w-full h-[520px] rounded-xl border border-slate-200 z-0"
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

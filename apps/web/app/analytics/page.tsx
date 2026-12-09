@@ -57,22 +57,22 @@ export default function AnalyticsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Performance Analytics &amp; Benchmarking</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="text-2xl font-bold text-slate-900">Performance Analytics &amp; Benchmarking</h1>
+          <p className="text-sm text-slate-600">
             Simulation outcomes, quantum optimization logs, and AI model comparisons.
           </p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={exportCsv}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 text-xs text-white hover:border-slate-500"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 hover:bg-slate-50 shadow-sm"
           >
             <Download className="w-3.5 h-3.5" />
             Export CSV
           </button>
           <button
             onClick={exportJson}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-500 text-slate-950 font-semibold text-xs hover:bg-cyan-400"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600 text-white font-semibold text-xs hover:bg-cyan-700 shadow-sm"
           >
             <Download className="w-3.5 h-3.5" />
             Export JSON
@@ -81,27 +81,27 @@ export default function AnalyticsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5">
-          <h2 className="font-semibold text-white mb-4">AI Model Comparison (Synthetic Test Set)</h2>
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 className="font-semibold text-slate-900 mb-4">AI Model Comparison (Synthetic Test Set)</h2>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={aiChartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="metric" stroke="#94a3b8" fontSize={12} />
-                <YAxis domain={[0, 1]} stroke="#94a3b8" fontSize={12} />
-                <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#1e293b" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="metric" stroke="#475569" fontSize={12} />
+                <YAxis domain={[0, 1]} stroke="#475569" fontSize={12} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#cbd5e1", color: "#0f172a" }} />
                 <Bar dataKey="Classical" fill="#64748b" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="HybridQuantum" fill="#06b6d4" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="HybridQuantum" fill="#0891b2" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-5 space-y-3">
-          <h2 className="font-semibold text-white">Recent Quantum Optimization Runs</h2>
+        <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3 shadow-sm">
+          <h2 className="font-semibold text-slate-900">Recent Quantum Optimization Runs</h2>
           <div className="overflow-x-auto max-h-64 overflow-y-auto">
             <table className="w-full text-xs text-left">
-              <thead className="text-slate-400 border-b border-slate-800">
+              <thead className="text-slate-500 border-b border-slate-200">
                 <tr>
                   <th className="py-2">Algorithm</th>
                   <th className="py-2">Qubits</th>
@@ -110,14 +110,14 @@ export default function AnalyticsPage() {
                   <th className="py-2">Time</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-slate-100">
                 {(quantumQ.data || []).map((r: any) => (
                   <tr key={r.id}>
-                    <td className="py-2 font-mono text-cyan-300">{r.algorithm_name}</td>
-                    <td className="py-2">{r.qubit_count}</td>
-                    <td className="py-2 font-mono">{r.objective_score}</td>
-                    <td className="py-2">{r.feasibility_status}</td>
-                    <td className="py-2 font-mono">{r.execution_time}s</td>
+                    <td className="py-2 font-mono text-cyan-700 font-medium">{r.algorithm_name}</td>
+                    <td className="py-2 text-slate-700">{r.qubit_count}</td>
+                    <td className="py-2 font-mono text-slate-900">{r.objective_score}</td>
+                    <td className="py-2 text-slate-700">{r.feasibility_status}</td>
+                    <td className="py-2 font-mono text-slate-700">{r.execution_time}s</td>
                   </tr>
                 ))}
               </tbody>
