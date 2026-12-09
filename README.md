@@ -20,7 +20,7 @@
 
 <br/>
 
-<img src="https://skillicons.dev/icons?i=python,fastapi,pytorch,sklearn,numpy,pandas,nextjs,react,ts,tailwind,postgres,supabase,docker,vercel,powershell,git&perline=16" alt="Tech icons" />
+<img src="https://skillicons.dev/icons?i=python,fastapi,pytorch,sklearn,nextjs,react,ts,tailwind,postgres,supabase,docker,vercel,powershell,git&perline=14" alt="Tech icons" />
 
 </div>
 
